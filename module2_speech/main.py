@@ -33,7 +33,7 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 from shared.events import EventType, make_event
 
 TARGET_PHRASE = "i need a hug"
-SIMILARITY_THRESHOLD = 0.75      # 0-1, tune against false positives/negatives
+SIMILARITY_THRESHOLD = 0.60      # 0-1, tune against false positives/negatives
 WINDOW_SECONDS = 3.0             # how much audio to transcribe at a time
 SAMPLE_RATE = 16000               # whisper wants 16kHz mono
 COOLDOWN_AFTER_FIRE_SECONDS = 15.0

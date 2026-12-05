@@ -15,6 +15,7 @@ Standalone test (run with no person present first):
 from __future__ import annotations
 
 import subprocess
+import sys
 import time
 
 # --- Configuration: update to match your actual ports/ids/dataset ---
@@ -27,7 +28,7 @@ ARM_RIGHT = {"port": "COM7", "id": "follower-right"}  # set this once follower-r
 
 def _replay_cmd(arm: dict) -> list[str]:
     return [
-        "lerobot-replay",
+        sys.executable, "-m", "lerobot.scripts.lerobot_replay",  # python -m so Windows does not block it
         "--robot.type=so101_follower",
         f"--robot.port={arm['port']}",
         f"--robot.id={arm['id']}",
@@ -36,14 +37,15 @@ def _replay_cmd(arm: dict) -> list[str]:
     ]
 
 
-def run_hug(timeout_seconds: float = 30.0) -> bool:
+def run_hug(timeout_seconds: float = 90.0) -> bool:
     """
     Launches replay on both arms as close together in time as possible,
     waits for both to finish, and returns True if both exited cleanly.
     """
     print("[module3_hug_replay] starting dual-arm replay...")
     proc_left = subprocess.Popen(_replay_cmd(ARM_LEFT))
-    proc_right = subprocess.Popen(_replay_cmd(ARM_RIGHT))
+    # proc_right = subprocess.Popen(_replay_cmd(ARM_RIGHT))  # turn back on when the right arm is built
+    proc_right = proc_left  # right arm not built yet -- only the left arm runs
 
     start = time.time()
     left_code = right_code = None

@@ -1,2 +1,3 @@
 lerobot/
 .venv/
+__pycache__/

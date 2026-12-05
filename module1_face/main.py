@@ -26,7 +26,7 @@ from shared.events import EventType, make_event
 
 SAD_LABEL = "sad"
 SAD_CONFIDENCE_THRESHOLD = 0.4       # how confident the classifier must be
-SAD_PERSISTENCE_SECONDS = 1.5       # how long "sad" must persist before firing
+SAD_PERSISTENCE_SECONDS = 1.0       # how long "sad" must persist before firing
 COOLDOWN_AFTER_FIRE_SECONDS = 15.0   # don't refire immediately after emitting
 HEARTBEAT_SECONDS = 2.0              # print a status line this often so the loop never looks "stuck"
 
